@@ -1,0 +1,43 @@
+name: 早見表の公開
+on:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/**"
+      - "warikan/**"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: リポジトリを取り出す
+        uses: actions/checkout@v7
+      - name: Python と道具を用意する
+        uses: $/.github/actions/setup
+      - name: 早見表を作る
+        working-directory: scripts
+        run: python build_site.py
+      - name: Pages の設定を読む
+        uses: actions/configure-pages@v6
+      - name: 早見表を Pages 用に保存する
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: 公開する
+        id: deployment
+        uses: actions/deploy-pages@v5
