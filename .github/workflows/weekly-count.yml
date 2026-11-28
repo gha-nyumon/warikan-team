@@ -1,0 +1,14 @@
+name: 週ごとの件数の集計
+# 2025年の春まで、毎週の件数を数えて記録していた。今は同じことを CI の report で行っている。
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  count:
+    runs-on: ubuntu-latest
+    steps:
+      - name: リポジトリを取り出す
+        uses: actions/checkout@v7
+      - name: テストの件数を数える
+        run: grep -c "^def test_" tests/test_calc.py
