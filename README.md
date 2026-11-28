@@ -7,4 +7,4 @@ GitHub Actions 入門 第10章のハンズオンで、「配属先のチーム�
 - `scripts/build_site.py` … 早見表のページを `site/` に作る
 - `tests/` … テスト
 - `.github/workflows/` … ワークフロー（4本）
-- `rulesets/main.json` … このリポジトリで使っているルールセット（Settings → Rules → Rulesets の Import a ruleset で読み込む）
+- `rulesets/main.json` … このリポジトリで使っているルールセット（Settings → 左の Rulesets → Rulesets の New ruleset → Import a ruleset で読み込む）
